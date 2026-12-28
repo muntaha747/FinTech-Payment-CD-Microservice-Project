@@ -1,54 +1,34 @@
-paymentSvc:
-  ports:
-  - port: 8081
-    protocol: TCP
-    targetPort: 8081
-  type: ClusterIP
+# Payment chart default values (copied from Ledger chart, adapted).
+# Secrets are NOT stored here.
+
+nameOverride: ""
+fullnameOverride: ""
+
 kubernetesClusterDomain: cluster.local
-mysql:
-  mysql:
-    image:
-      repository: mysql
-      tag: "8.1"
-  nodeSelector: {}
-  replicas: 1
-  storage: 5Gi
-  tolerations: []
-  topologySpreadConstraints: []
-mysqlSvc:
-  ports:
-  - port: 3306
-    protocol: TCP
-    targetPort: 3306
-  type: ClusterIP
-wezvapaymentapp:
-  initMydb:
-    image:
-      repository: busybox
-      tag: "1.28"
-  nodeSelector: {}
-  replicas: 2
-  tolerations: []
-  topologySpreadConstraints: []
-  wezvapaymentapp:
-    image:
-      repository: 747240980649.dkr.ecr.us-east-1.amazonaws.com/fintech-paymentservice
-      tag: fb1
-    imagePullPolicy: IfNotPresent
-    resources:
-      limits:
-        cpu: 400m
-        memory: 1Gi
-      requests:
-        cpu: 100m
-        memory: 128Mi
+
+# Must match templates/serviceaccount.yaml name.
 serviceAccount:
   create: true
-  name: payment-sa
-# Vault (Vault Secrets Operator) - MySQL creds live here, not in git
-vault:
-  address: http://vault.default.svc:8200
-  authMount: kubernetes
-  role: payment-role
-  kvMount: internal
-  mysqlPath: payment/mysql   # keys: username, password, rootpassword, database
+  name: payment-serviceaccount
+
+paymentSvc:
+  type: NodePort
+  ports:
+  - nodePort: 30015
+    port: 8080
+    protocol: TCP
+    targetPort: 8080
+
+payment:
+  replicas: 1
+  image:
+    repository: 503676493911.dkr.ecr.us-east-1.amazonaws.com/fintech-paymentservice
+    tag: fb-1-00000000
+  imagePullPolicy: IfNotPresent
+  resources:
+    limits:
+      cpu: 400m
+      memory: 512Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi

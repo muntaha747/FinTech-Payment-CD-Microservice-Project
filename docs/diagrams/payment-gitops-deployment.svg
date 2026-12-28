@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="Segoe UI, Arial, sans-serif">
+<defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#ef4444"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#84cc16"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ec4899"/><stop offset="1" stop-color="#f43f5e"/></linearGradient><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6366f1"/></linearGradient><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient><linearGradient id="g7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#facc15"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset=".55" stop-color="#1e1b4b"/><stop offset="1" stop-color="#082f49"/></linearGradient>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#e2e8f0"/></marker>
+<style>.flow{stroke:#e2e8f0;stroke-width:3;fill:none;stroke-dasharray:10 8;animation:dash 1.2s linear infinite}@keyframes dash{to{stroke-dashoffset:-18}}.card{filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}</style>
+</defs>
+<rect width="1200" height="560" rx="28" fill="url(#bg)"/>
+<circle cx="1080" cy="70" r="90" fill="#6366f1" opacity=".25"><animate attributeName="r" values="80;105;80" dur="5s" repeatCount="indefinite"/></circle>
+<circle cx="90" cy="500" r="80" fill="#0ea5e9" opacity=".2"><animate attributeName="r" values="70;95;70" dur="6s" repeatCount="indefinite"/></circle>
+<text x="600" y="58" text-anchor="middle" font-size="36" font-weight="800" fill="#ffffff">Payment GitOps Deployment</text>
+<text x="600" y="92" text-anchor="middle" font-size="18" fill="#cbd5e1">Argo CD ApplicationSet • five environments • blue-green</text>
+<g class="card"><rect x="60" y="150" width="300" height="140" rx="20" fill="url(#g0)"/>
+<rect x="60" y="150" width="300" height="140" rx="20" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="2"/>
+<text x="210.0" y="188" text-anchor="middle" font-size="30">🌐</text>
+<text x="210.0" y="222" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">Git CD Repo</text>
+<text x="210.0" y="248" text-anchor="middle" font-size="14" fill="#f1f5f9">Helm chart + env values</text>
+<text x="210.0" y="268" text-anchor="middle" font-size="14" fill="#f1f5f9">single source of truth</text>
+</g>
+<g class="card"><rect x="450" y="150" width="300" height="140" rx="20" fill="url(#g1)"/>
+<rect x="450" y="150" width="300" height="140" rx="20" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="2"/>
+<text x="600.0" y="188" text-anchor="middle" font-size="30">🧩</text>
+<text x="600.0" y="222" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">Argo CD</text>
+<text x="600.0" y="248" text-anchor="middle" font-size="14" fill="#f1f5f9">ApplicationSet</text>
+<text x="600.0" y="268" text-anchor="middle" font-size="14" fill="#f1f5f9">platform-tools</text>
+</g>
+<g class="card"><rect x="840" y="150" width="300" height="140" rx="20" fill="url(#g2)"/>
+<rect x="840" y="150" width="300" height="140" rx="20" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="2"/>
+<text x="990.0" y="188" text-anchor="middle" font-size="30">🔁</text>
+<text x="990.0" y="222" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">5 Environments</text>
+<text x="990.0" y="248" text-anchor="middle" font-size="14" fill="#f1f5f9">functional → release</text>
+<text x="990.0" y="268" text-anchor="middle" font-size="14" fill="#f1f5f9">payment-&lt;env&gt;</text>
+</g>
+<g class="card"><rect x="60" y="360" width="300" height="140" rx="20" fill="url(#g3)"/>
+<rect x="60" y="360" width="300" height="140" rx="20" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="2"/>
+<text x="210.0" y="398" text-anchor="middle" font-size="30">🛡️</text>
+<text x="210.0" y="432" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">Blue-Green Rollout</text>
+<text x="210.0" y="458" text-anchor="middle" font-size="14" fill="#f1f5f9">preview + active svc</text>
+<text x="210.0" y="478" text-anchor="middle" font-size="14" fill="#f1f5f9">autoPromotion: false</text>
+</g>
+<g class="card"><rect x="450" y="360" width="300" height="140" rx="20" fill="url(#g4)"/>
+<rect x="450" y="360" width="300" height="140" rx="20" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="2"/>
+<text x="600.0" y="398" text-anchor="middle" font-size="30">📈</text>
+<text x="600.0" y="432" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">Vault + MySQL</text>
+<text x="600.0" y="458" text-anchor="middle" font-size="14" fill="#f1f5f9">secret/payment/rds</text>
+<text x="600.0" y="478" text-anchor="middle" font-size="14" fill="#f1f5f9">paymentdb</text>
+</g>
+<g class="card"><rect x="840" y="360" width="300" height="140" rx="20" fill="url(#g5)"/>
+<rect x="840" y="360" width="300" height="140" rx="20" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="2"/>
+<text x="990.0" y="398" text-anchor="middle" font-size="30">💾</text>
+<text x="990.0" y="432" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">NodePorts</text>
+<text x="990.0" y="458" text-anchor="middle" font-size="14" fill="#f1f5f9">30015 – 30019</text>
+<text x="990.0" y="478" text-anchor="middle" font-size="14" fill="#f1f5f9">one per environment</text>
+</g>
+<path class="flow" d="M210.0,220.0 L600.0,220.0" marker-end="url(#arrow)"/>
+<circle r="7" fill="#facc15" stroke="#fff" stroke-width="2"><animateMotion dur="2.4s" repeatCount="indefinite" path="M210.0,220.0 L600.0,220.0"/></circle>
+<path class="flow" d="M600.0,220.0 L990.0,220.0" marker-end="url(#arrow)"/>
+<circle r="7" fill="#facc15" stroke="#fff" stroke-width="2"><animateMotion dur="2.4s" repeatCount="indefinite" path="M600.0,220.0 L990.0,220.0"/></circle>
+<path class="flow" d="M990.0,220.0 L990.0,430.0" marker-end="url(#arrow)"/>
+<circle r="7" fill="#facc15" stroke="#fff" stroke-width="2"><animateMotion dur="2.4s" repeatCount="indefinite" path="M990.0,220.0 L990.0,430.0"/></circle>
+<path class="flow" d="M990.0,430.0 L600.0,430.0" marker-end="url(#arrow)"/>
+<circle r="7" fill="#facc15" stroke="#fff" stroke-width="2"><animateMotion dur="2.4s" repeatCount="indefinite" path="M990.0,430.0 L600.0,430.0"/></circle>
+<path class="flow" d="M600.0,430.0 L210.0,430.0" marker-end="url(#arrow)"/>
+<circle r="7" fill="#facc15" stroke="#fff" stroke-width="2"><animateMotion dur="2.4s" repeatCount="indefinite" path="M600.0,430.0 L210.0,430.0"/></circle>
+</svg>
