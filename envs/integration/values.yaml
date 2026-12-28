@@ -1,5 +1,11 @@
-wezvapaymentapp:
-  wezvapaymentapp:
-    image:
-      repository: 747240980649.dkr.ecr.us-east-1.amazonaws.com/fintech-paymentservice
-      tag: fb36
+# integration environment (namespace: payment-integration)
+payment:
+  image:
+    repository: 503676493911.dkr.ecr.us-east-1.amazonaws.com/fintech-paymentservice
+    tag: fb-1-00000000
+paymentSvc:
+  ports:
+  - nodePort: 30016
+    port: 8080
+    protocol: TCP
+    targetPort: 8080

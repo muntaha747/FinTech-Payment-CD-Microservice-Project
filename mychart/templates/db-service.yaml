@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-svc
+  namespace: {{ .Release.Namespace }}
+spec:
+  type: ExternalName
+  externalName: "dev-ledger-mysql.cgpw86ey6ll7.us-east-1.rds.amazonaws.com"

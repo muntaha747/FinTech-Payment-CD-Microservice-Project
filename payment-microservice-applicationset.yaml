@@ -1,0 +1,92 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: payment-microservice-deployment
+  namespace: platform-tools
+spec:
+  description: Payment microservice environments
+  sourceRepos:
+    - https://github.com/muntaha747/FinTech-Payment-CD-Microservice-Project.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: "payment-*"
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: payment
+  namespace: platform-tools
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  syncPolicy:
+    preserveResourcesOnDeletion: false
+  generators:
+    - list:
+        elements:
+          - env: functional
+            namespace: payment-functional
+            autoSync: true
+          - env: integration
+            namespace: payment-integration
+            autoSync: true
+          - env: regression
+            namespace: payment-regression
+            autoSync: true
+          - env: uat
+            namespace: payment-uat
+            autoSync: true
+          - env: release
+            namespace: payment-release
+            autoSync: false
+  template:
+    metadata:
+      name: "payment-{{.env}}"
+      labels:
+        app.kubernetes.io/name: payment
+        app.kubernetes.io/part-of: fintech
+        environment: "{{.env}}"
+    spec:
+      project: payment-microservice-deployment
+      source:
+        repoURL: https://github.com/muntaha747/FinTech-Payment-CD-Microservice-Project.git
+        targetRevision: main
+        path: mychart
+        helm:
+          releaseName: payment
+          valueFiles:
+            - "../envs/{{.env}}/values.yaml"
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{.namespace}}"
+      ignoreDifferences:
+        - group: ""
+          kind: Service
+          jsonPointers:
+            - /spec/selector
+        - group: argoproj.io
+          kind: Rollout
+          jsonPointers:
+            - /spec/replicas
+      syncPolicy:
+        syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
+          - RespectIgnoreDifferences=true
+        retry:
+          limit: 5
+          backoff:
+            duration: 30s
+            factor: 2
+            maxDuration: 5m
+  templatePatch: |
+    {{- if .autoSync }}
+    spec:
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+    {{- end }}

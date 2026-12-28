@@ -1,0 +1,92 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: ledger-microservice-deployment
+  namespace: platform-tools
+spec:
+  description: Ledger microservice environments
+  sourceRepos:
+    - https://github.com/muntaha747/FinTech-Ledger-CD-Microservice-Project.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: "ledger-*"
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: ledger
+  namespace: platform-tools
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  syncPolicy:
+    preserveResourcesOnDeletion: false
+  generators:
+    - list:
+        elements:
+          - env: functional
+            namespace: ledger-functional
+            autoSync: true
+          - env: integration
+            namespace: ledger-integration
+            autoSync: true
+          - env: regression
+            namespace: ledger-regression
+            autoSync: true
+          - env: uat
+            namespace: ledger-uat
+            autoSync: true
+          - env: release
+            namespace: ledger-release
+            autoSync: false
+  template:
+    metadata:
+      name: "ledger-{{.env}}"
+      labels:
+        app.kubernetes.io/name: ledger
+        app.kubernetes.io/part-of: fintech
+        environment: "{{.env}}"
+    spec:
+      project: ledger-microservice-deployment
+      source:
+        repoURL: https://github.com/muntaha747/FinTech-Ledger-CD-Microservice-Project.git
+        targetRevision: main
+        path: mychart
+        helm:
+          releaseName: ledger
+          valueFiles:
+            - "../envs/{{.env}}/values.yaml"
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{.namespace}}"
+      ignoreDifferences:
+        - group: ""
+          kind: Service
+          jsonPointers:
+            - /spec/selector
+        - group: argoproj.io
+          kind: Rollout
+          jsonPointers:
+            - /spec/replicas
+      syncPolicy:
+        syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
+          - RespectIgnoreDifferences=true
+        retry:
+          limit: 5
+          backoff:
+            duration: 30s
+            factor: 2
+            maxDuration: 5m
+  templatePatch: |
+    {{- if .autoSync }}
+    spec:
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+    {{- end }}

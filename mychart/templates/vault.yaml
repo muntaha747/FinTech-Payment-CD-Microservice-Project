@@ -1,0 +1,36 @@
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultConnection
+metadata:
+  name: payment-vault-connection
+  namespace: {{ .Release.Namespace }}
+spec:
+  address: "http://vault.platform-tools.svc.cluster.local:8200"
+  skipTLSVerify: true
+---
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultAuth
+metadata:
+  name: payment-vault-auth
+  namespace: {{ .Release.Namespace }}
+spec:
+  vaultConnectionRef: payment-vault-connection
+  method: kubernetes
+  mount: kubernetes
+  kubernetes:
+    role: payment
+    serviceAccount: payment-serviceaccount
+---
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultStaticSecret
+metadata:
+  name: payment-vault-db-secret
+  namespace: {{ .Release.Namespace }}
+spec:
+  vaultAuthRef: payment-vault-auth
+  type: kv-v2
+  mount: secret
+  path: payment/rds
+  destination:
+    name: payment-mysql-db-secret
+    create: true
+  refreshAfter: 60s

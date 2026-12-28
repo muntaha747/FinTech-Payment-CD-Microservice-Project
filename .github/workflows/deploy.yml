@@ -1,4 +1,4 @@
-name: payment CD Pipeline
+name: CD Pipeline
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
       ECRURL:
         description: "ECR Registry URL (with / at end)"
         required: true
-        default: "747240980649.dkr.ecr.us-east-1.amazonaws.com/"
+        default: "503676493911.dkr.ecr.us-east-1.amazonaws.com/"
       REPO:
         description: "Repository Name"
         required: true
@@ -68,3 +68,5 @@ jobs:
           git add .
           git commit -m "New deployment for Build ${{ inputs.IMAGE }}" || echo "No changes to commit"
           git push origin main
+
+          

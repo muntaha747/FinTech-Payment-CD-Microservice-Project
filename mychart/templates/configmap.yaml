@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: payment-config
+    namespace: {{ .Release.Namespace }}
+data:
+    PORT: "8080"
+    LOG_LEVEL: "INFO"
+    ENVIRONMENT: "functional"
+    SHUTDOWN_TIMEOUT: "15s"
+    REQUEST_TIMEOUT: "10s"
+    ENABLE_DEBUG_ENDPOINTS: "false"
+    DB_HOST: "mysql-svc"
+    DB_PORT: "3306"
+    DB_NAME: "paymentdb"
+    DB_URL: "mysql://mysql-svc:3306/paymentdb"
