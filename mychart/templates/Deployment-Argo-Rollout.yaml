@@ -28,7 +28,6 @@ spec:
         - setWeight: 100
   template:
     metadata:
-      creationTimestamp: null
       labels:
         app: Fintech-Payment-Microservice # This is the labels which pods will get it so Rollout will control these pods which has this label.
     spec:
