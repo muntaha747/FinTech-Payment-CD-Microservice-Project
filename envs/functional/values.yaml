@@ -1,8 +1,8 @@
 # functional environment (namespace: payment-functional)
 payment:
   image:
-    repository: 503676493911.dkr.ecr.us-east-1.amazonaws.com/fintech-payment
-    tag: rel-10-f47600df
+    repository: 503676493911.dkr.ecr.us-east-1.amazonaws.com/fintech-paymentservice
+    tag: fb-15-c347ffe1
 paymentSvc:
   ports:
   - nodePort: 30015
