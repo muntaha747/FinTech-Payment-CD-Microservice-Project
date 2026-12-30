@@ -14,3 +14,8 @@ data:
     DB_PORT: "3306"
     DB_NAME: "paymentdb"
     DB_URL: "mysql://mysql-svc:3306/paymentdb"
+    KAFKA_BOOTSTRAP_SERVERS: "b-1.fintechmskcluster.v8mc2p.c4.kafka.us-east-1.amazonaws.com:9094,b-2.fintechmskcluster.v8mc2p.c4.kafka.us-east-1.amazonaws.com:9094"
+    KAFKA_TOPIC: "payment-events"
+    KAFKA_SECURITY_PROTOCOL: "SSL"
+    VALKEY_ADDR: "fintech-valkey.c1fixn.ng.0001.use1.cache.amazonaws.com"
+    CACHE_TTL: "5m"
