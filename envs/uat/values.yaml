@@ -2,7 +2,7 @@
 payment:
   image:
     repository: 503676493911.dkr.ecr.us-east-1.amazonaws.com/fintech-payment
-    tag: fb-1-00000000
+    tag: rel-10-f47600df
 paymentSvc:
   ports:
   - nodePort: 30018
