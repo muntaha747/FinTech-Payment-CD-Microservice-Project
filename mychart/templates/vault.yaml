@@ -34,3 +34,20 @@ spec:
     name: payment-mysql-db-secret
     create: true
   refreshAfter: 60s
+
+---
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultStaticSecret
+metadata:
+  name: payment-vault-ssl-secret
+  namespace: {{ .Release.Namespace }}
+spec:
+  vaultAuthRef: payment-vault-auth
+  type: kv-v2
+  mount: secret
+  path: payment/ssl
+  destination:
+    name: payment-ssl-secret
+    create: true
+  refreshAfter: 60s
+

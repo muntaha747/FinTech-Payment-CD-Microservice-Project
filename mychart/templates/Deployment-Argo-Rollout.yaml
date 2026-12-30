@@ -1,0 +1,201 @@
+kind: Rollout
+apiVersion: argoproj.io/v1alpha1
+metadata:
+  name: fintech-payment-microservice
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: Fintech-Payment-Microservice # This is the rollout label
+spec:
+  replicas: 5
+  revisionHistoryLimit: 20
+  selector:
+    matchLabels:
+      app: Fintech-Payment-Microservice # This is the labels for the rollout which means the Rollout will only handles those pods who has this label.
+  strategy:
+    canary:
+      stableService: payment-live-svc
+      canaryService: payment-new-svc
+      steps:
+        - setWeight: 25
+        - pause:
+            duration: 30s
+        - setWeight: 50
+        - pause:
+            duration: 30s
+        - setWeight: 75
+        - pause:
+            duration: 30s
+        - setWeight: 100
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: Fintech-Payment-Microservice # This is the labels which pods will get it so Rollout will control these pods which has this label.
+    spec:
+      imagePullSecrets:
+        - name: ecr-secret
+      initContainers:
+        - name: init-container
+          image: busybox:1.38.0
+          command:
+            - sh
+            - -c
+            - until nslookup mysql-svc.$(cat /var/run/secrets/kubernetes.io/serviceaccount/namespace).svc.cluster.local; do echo waiting for mydb; sleep 2; done
+          resources:
+            limits:
+              cpu: 500m
+              memory: 500Mi
+            requests:
+              cpu: 200m
+              memory: 256Mi
+      containers:
+        - name: main-container
+          image: 503676493911.dkr.ecr.us-east-1.amazonaws.com/fintech-payment:rel-19-436adadf
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: payment-mysql-db-secret
+                  key: username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: payment-mysql-db-secret
+                  key: password
+            - name: PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: payment-config
+                  key: PORT
+            - name: LOG_LEVEL
+              valueFrom:
+                configMapKeyRef:
+                  name: payment-config
+                  key: LOG_LEVEL
+            - name: ENVIRONMENT
+              valueFrom:
+                configMapKeyRef:
+                  name: payment-config
+                  key: ENVIRONMENT
+            - name: SHUTDOWN_TIMEOUT
+              valueFrom:
+                configMapKeyRef:
+                  name: payment-config
+                  key: SHUTDOWN_TIMEOUT
+            - name: REQUEST_TIMEOUT
+              valueFrom:
+                configMapKeyRef:
+                  name: payment-config
+                  key: REQUEST_TIMEOUT
+            - name: ENABLE_DEBUG_ENDPOINTS
+              valueFrom:
+                configMapKeyRef:
+                  name: payment-config
+                  key: ENABLE_DEBUG_ENDPOINTS
+            - name: DB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: payment-config
+                  key: DB_HOST
+            - name: DB_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: payment-config
+                  key: DB_PORT
+            - name: DB_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: payment-config
+                  key: DB_NAME
+            - name: DB_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: payment-config
+                  key: DB_URL
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              valueFrom:
+                configMapKeyRef:
+                  name: payment-config
+                  key: KAFKA_BOOTSTRAP_SERVERS
+            - name: KAFKA_TOPIC
+              valueFrom:
+                configMapKeyRef:
+                  name: payment-config
+                  key: KAFKA_TOPIC
+            - name: KAFKA_SECURITY_PROTOCOL
+              valueFrom:
+                configMapKeyRef:
+                  name: payment-config
+                  key: KAFKA_SECURITY_PROTOCOL
+            - name: VALKEY_ADDR
+              valueFrom:
+                configMapKeyRef:
+                  name: payment-config
+                  key: VALKEY_ADDR
+            - name: CACHE_TTL
+              valueFrom:
+                configMapKeyRef:
+                  name: payment-config
+                  key: CACHE_TTL
+            - name: KAFKA_BROKERS
+              valueFrom:
+                configMapKeyRef:
+                  name: payment-config
+                  key: KAFKA_BROKERS
+            - name: KAFKA_CONSUMER_GROUP
+              valueFrom:
+                configMapKeyRef:
+                  name: payment-config
+                  key: KAFKA_CONSUMER_GROUP
+            - name: VALKEY_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: payment-config
+                  key: VALKEY_HOST
+            - name: VALKEY_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: payment-config
+                  key: VALKEY_PORT
+            - name: VALKEY_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: payment-config
+                  key: VALKEY_DB
+            - name: VALKEY_TLS_ENABLED
+              valueFrom:
+                configMapKeyRef:
+                  name: payment-config
+                  key: VALKEY_TLS_ENABLED
+          ports:
+            - containerPort: 8080
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 200m
+              memory: 256Mi
+          volumeMounts:
+            - name: tls-volume
+              mountPath: /etc/tls
+              readOnly: true
+      volumes:
+        - name: tls-volume
+          secret:
+            secretName: payment-ssl-secret
