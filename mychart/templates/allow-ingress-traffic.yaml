@@ -6,7 +6,7 @@ metadata:
 spec:
   podSelector:
     matchLabels:
-      app: payment
+      app: Fintech-Payment-Microservice
   policyTypes:
     - Ingress
     - Egress
@@ -25,10 +25,6 @@ spec:
           port: 53
         - protocol: TCP
           port: 53
-    # RDS MySQL (bahar AWS pe hai)
-    - ports:
-        - protocol: TCP
-          port: 3306
     # Vault (platform-tools namespace)
     - to:
         - namespaceSelector:
@@ -37,3 +33,15 @@ spec:
       ports:
         - protocol: TCP
           port: 8200
+    # MSK Kafka (TLS)
+    - ports:
+        - protocol: TCP
+          port: 9094
+    # ElastiCache Valkey
+    - ports:
+        - protocol: TCP
+          port: 6379
+    # RDS MySQL (bahar AWS pe hai)
+    - ports:
+        - protocol: TCP
+          port: 3306
