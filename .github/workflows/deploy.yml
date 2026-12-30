@@ -10,7 +10,7 @@ on:
       REPO:
         description: "Repository Name"
         required: true
-        default: "fintech-paymentservice"
+        default: "fintech-payment"
       IMAGE:
         description: "Image Tag"
         required: true
