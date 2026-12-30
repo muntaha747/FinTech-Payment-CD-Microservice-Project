@@ -65,6 +65,17 @@ spec:
           envFrom:
             - configMapRef:
                 name: payment-config
+          env:
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: payment-mysql-db-secret
+                  key: username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: payment-mysql-db-secret
+                  key: password
           resources:
             limits:
               cpu: 400m
