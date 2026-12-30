@@ -1,8 +1,8 @@
 # release environment (namespace: payment-release)
 payment:
   image:
-    repository: 503676493911.dkr.ecr.us-east-1.amazonaws.com/fintech-paymentservice
-    tag: rel-11-f47600df
+    repository: 503676493911.dkr.ecr.us-east-1.amazonaws.com/fintech-payment
+    tag: rel-10-f47600df
 paymentSvc:
   ports:
   - nodePort: 30019
