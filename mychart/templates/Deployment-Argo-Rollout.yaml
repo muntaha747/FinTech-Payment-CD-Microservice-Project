@@ -50,7 +50,7 @@ spec:
               memory: 256Mi
       containers:
         - name: main-container
-          image: 503676493911.dkr.ecr.us-east-1.amazonaws.com/fintech-payment:rel-19-436adadf
+          image: "{{ .Values.payment.image.repository }}:{{ .Values.payment.image.tag }}"
           imagePullPolicy: IfNotPresent
           env:
             - name: DB_USERNAME
