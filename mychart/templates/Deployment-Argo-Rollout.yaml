@@ -16,13 +16,16 @@ spec:
       stableService: payment-live-svc
       canaryService: payment-new-svc
       steps:
-        - setWeight: 25
+        - setWeight: 20
         - pause:
             duration: 30s
-        - setWeight: 50
+        - setWeight: 40
         - pause:
             duration: 30s
-        - setWeight: 75
+        - setWeight: 60
+        - pause:
+            duration: 30s
+        - setWeight: 80
         - pause:
             duration: 30s
         - setWeight: 100
