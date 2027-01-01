@@ -1,0 +1,59 @@
+{{- if .Values.keda.enabled }}
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: payment-service-scalar
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: Fintech-Payment-Microservice
+spec:
+  scaleTargetRef:
+    apiVersion: argoproj.io/v1alpha1
+    kind: Rollout
+    name: fintech-payment-microservice
+  pollingInterval: {{ .Values.keda.pollingInterval | default 15 }}
+  cooldownPeriod: {{ .Values.keda.cooldownPeriod | default 120 }}
+  minReplicaCount: {{ .Values.keda.minReplicas | default 2 }}
+  maxReplicaCount: {{ .Values.keda.maxReplicas | default 5 }}
+  fallback:
+    failureThreshold: 3
+    replicas: {{ .Values.keda.fallbackReplicas | default 2 }}
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleUp:
+          stabilizationWindowSeconds: 0
+          policies:
+            - type: Pods
+              value: 2
+              periodSeconds: 30
+        scaleDown:
+          stabilizationWindowSeconds: 300
+          policies:
+            - type: Pods
+              value: 1
+              periodSeconds: 60
+  triggers:
+    - type: apache-kafka
+      metadata:
+        bootstrapServers: {{ .Values.kafka.brokers | quote }}
+        topic: {{ .Values.kafka.topic }}
+        consumerGroup: {{ .Values.kafka.consumerGroup }}
+        lagThreshold: {{ .Values.keda.lagThreshold | default "10" | quote }}
+        offsetResetPolicy: latest
+        tls: enable
+    - type: cpu
+      metricType: Utilization
+      metadata:
+        value: {{ .Values.keda.cpuThreshold | default 70 | quote }}
+    - type: memory
+      metricType: Utilization
+      metadata:
+        value: {{ .Values.keda.memoryThreshold | default 70 | quote }}
+    - type: prometheus
+      metadata:
+        serverAddress: {{ .Values.keda.prometheusUrl | quote }}
+        query: |
+          sum(rate(http_requests_total{namespace="{{ .Release.Namespace }}"}[2m]))
+        threshold: {{ .Values.keda.rpsPerPod | default "50" | quote }}
+{{- end }}

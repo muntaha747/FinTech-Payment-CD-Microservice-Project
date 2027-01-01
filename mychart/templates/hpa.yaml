@@ -1,3 +1,4 @@
+{{- if not .Values.keda.enabled }}
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
@@ -7,14 +8,26 @@ spec:
   scaleTargetRef:
     apiVersion: argoproj.io/v1alpha1
     kind: Rollout
-    name: payment
-  minReplicas: 1
-  maxReplicas: 5
+    name: fintech-payment-microservice
+  minReplicas: {{ .Values.hpa.minReplicaCount | default 2 } }
+  maxReplicas: {{ .Values.hpa.maxReplicaCount | default 10 }}
   metrics:
     - type: Resource
       resource:
         name: memory
         target:
           type: Utilization
-          averageUtilization: 70
-
+          averageUtilization: {{ .Values.hpa.averagememoryUtilization }}
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.hpa.averagecpuUtilization }}
+    - type: prometheus
+      metadata:
+        serverAddress: "http://kube-prometheus-stack-prometheus.platform-tools.svc:9090"
+        query: |
+          sum(rate(http_requests_total{namespace="payment-functional"}[2m]))
+        threshold: "50"
+{{- end }}

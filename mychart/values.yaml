@@ -32,3 +32,34 @@ payment:
     requests:
       cpu: 100m
       memory: 128Mi
+
+
+kafka:
+  brokers: "b-1.fintechmskcluster.eo2vcf.c4.kafka.us-east-1.amazonaws.com:9094,b-2.fintechmskcluster.eo2vcf.c4.kafka.us-east-1.amazonaws.com:9094"
+  topic: payment-events
+  consumerGroup: golang-group
+
+
+hpa:
+  minReplicaCount: 2
+  maxReplicaCount: 20
+  averagecpuUtilization: 70
+  averagememoryUtilization: 70
+  memoryThreshold: "80"
+  
+
+keda:
+  enabled: true
+  pollingInterval: 15
+  cooldownPeriod: 120
+  minReplicas: 1
+  maxReplicas: 5
+  fallbackReplicas: 2
+  lagThreshold: "10"
+  cpuThreshold: "70"
+  memoryThreshold: "70"
+  prometheusUrl: "http://kube-prometheus-stack-prometheus.platform-tools.svc:9090"
+  rpsPerPod: "50"
+
+
+
